@@ -340,7 +340,24 @@ do
   require('guess-indent').setup {}
 
   vim.pack.add { gh 'ThePrimeagen/vim-be-good' }
-
+  -- [[ GitHub Copilot ]]
+  vim.pack.add { gh 'zbirenbaum/copilot.lua' }
+  require('copilot').setup {
+    suggestion = {
+      enabled = true,
+      auto_trigger = true,
+      debounce = 75,
+      keymap = {
+        accept = '<Tab>',
+        accept_word = '<C-w>',
+        accept_line = '<C-j>',
+        next = '<M-]>',
+        prev = '<M-[>',
+        dismiss = '<C-]>',
+      },
+    },
+    panel = { enabled = false },
+  }
   -- Here is a more advanced configuration example that passes options to `gitsigns.nvim`
   --
   -- See `:help gitsigns` to understand what each configuration key does.
@@ -425,6 +442,20 @@ do
       comments = { italic = false }, -- Disable italics in comments
     },
   }
+
+  local function set_copilot_suggestion_hl()
+    vim.api.nvim_set_hl(0, 'CopilotSuggestion', {
+      fg = '#FF85CC',
+      ctermfg = 60,
+      italic = true,
+    })
+  end
+
+  set_copilot_suggestion_hl()
+  vim.api.nvim_create_autocmd('ColorScheme', {
+    pattern = '*',
+    callback = set_copilot_suggestion_hl,
+  })
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
@@ -557,6 +588,18 @@ do
     --   },
     -- },
     -- pickers = {}
+    defaults = {
+    -- Acorta las rutas de archivos largos (ej: a/a/j/v/s/sale_collections...)
+      path_display = { "truncate" }, -- También podés probar { "smart" } o { "tail" }
+      -- Usa casi todo el ancho de la pantalla para que entre más texto
+      layout_config = {
+        horizontal = {
+          width = 0.95,
+          height = 0.90,
+          preview_width = 0.55,
+        },
+      },
+    },
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
     },
